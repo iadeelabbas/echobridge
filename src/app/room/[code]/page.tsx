@@ -118,23 +118,23 @@ export default function RoomPage() {
     <main className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-4 min-h-screen">
       <header className="glass px-4 py-3 flex flex-wrap items-center gap-3 justify-between">
         <div>
-          <Link href="/" className="text-xs text-slate-300 underline">EchoBridge</Link>
+          <Link href="/" className="text-xs font-bold tracking-wider bg-gradient-to-r from-cyan-300 to-violet-300 bg-clip-text text-transparent">ECHOBRIDGE</Link>
           <h1 className="text-xl font-bold">{room.title}</h1>
-          <p className="text-sm text-slate-300">{room.speakerName} | Room code <span className="font-mono text-cyan-300 text-base tracking-widest">{room.roomCode}</span> | {isSpeaker ? 'Speaker' : 'Listener'}</p>
+          <p className="text-sm text-slate-300">{room.speakerName} · <button className="font-mono text-cyan-300 text-base tracking-widest hover:underline" title="Copy room code" onClick={() => navigator.clipboard?.writeText(room.roomCode)}>{room.roomCode}</button></p>
         </div>
         <div className="flex flex-wrap gap-2 text-sm" role="status" aria-live="polite" aria-label="Model telemetry">
-          <span className="px-3 py-1 rounded-full bg-cyan-400/20 border border-cyan-400/50 text-cyan-200">Active: {stats.tier}</span>
-          <span className="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-400/50 text-emerald-200">Cache hits: {stats.cacheHits}</span>
-          <span className="px-3 py-1 rounded-full bg-violet-400/20 border border-violet-400/50 text-violet-200">Micro {stats.microCalls} | Lite {stats.liteCalls}</span>
-          <span className="px-3 py-1 rounded-full bg-white/10 border border-white/30">Est. cost ${stats.costUsd.toFixed(5)}</span>
+          <span className="px-3 py-1 rounded-full bg-cyan-400/20 border border-cyan-400/50 text-cyan-200">{stats.tier}</span>
+          <span className="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-400/50 text-emerald-200">Cache {stats.cacheHits}</span>
+          <span className="px-3 py-1 rounded-full bg-violet-400/20 border border-violet-400/50 text-violet-200">Micro {stats.microCalls} · Lite {stats.liteCalls}</span>
+          <span className="px-3 py-1 rounded-full bg-white/10 border border-white/30">${stats.costUsd.toFixed(5)}</span>
         </div>
       </header>
 
       <div className="grid lg:grid-cols-2 gap-4 flex-1">
         <section className="glass p-4 flex flex-col" aria-label="Live captions">
           <div className="flex flex-wrap items-center gap-3 mb-3">
-            <h2 className="font-bold text-lg mr-auto flex items-center gap-3">Live Captions <Wave active={mic || sim} bars={12} /></h2>
-            <label className="text-sm flex items-center gap-2">Text size
+            <h2 className="font-bold text-lg mr-auto flex items-center gap-3">Captions <Wave active={mic || sim} bars={12} /></h2>
+            <label className="text-sm flex items-center gap-2" title="Text size">Aa
               <input type="range" min={16} max={48} value={fontSize} onChange={(e) => setFontSize(+e.target.value)} aria-label="Caption font size" />
             </label>
           </div>
@@ -143,13 +143,13 @@ export default function RoomPage() {
               <button className={`btn ${mic ? 'bg-rose-400' : 'bg-cyan-400'} text-slate-900`} aria-pressed={mic} disabled={!speechSupported() || sim} onClick={() => setMic(!mic)}>
                 {mic ? 'Stop mic' : speechSupported() ? 'Start mic' : 'Mic unsupported'}
               </button>
-              <button className="btn bg-violet-400 text-slate-900" disabled={mic} onClick={() => { stopSim.current(); setSim(!sim); }}>{sim ? 'Stop simulation' : 'Play simulated lecture'}</button>
+              <button className="btn bg-violet-400 text-slate-900" disabled={mic} onClick={() => { stopSim.current(); setSim(!sim); }}>{sim ? 'Stop demo' : 'Play demo'}</button>
               <button className="btn bg-emerald-400 text-slate-900" onClick={pulse}>Trigger AI Pulse Now</button>
               <button className="btn bg-white/10 border border-white/30" disabled={mic || sim} onClick={() => { transcript.current = ''; buffer.current = ''; setTranscript(room.id, ''); setTakeaways(null); }}>Clear transcript</button>
             </div>
           )}
           <div className="flex-1 overflow-y-auto max-h-[60vh] rounded-xl bg-black/50 p-4 leading-relaxed" style={{ fontSize }} aria-live="polite">
-            {room.fullTranscript || <span className="text-slate-400">{isSpeaker ? 'Start the mic or play the simulated lecture.' : 'Waiting for the speaker...'}</span>}
+            {room.fullTranscript || <span className="text-slate-400">{isSpeaker ? 'Start the mic or play the demo.' : 'Waiting for the speaker...'}</span>}
             {interim && <span className="text-slate-400"> {interim}</span>}
             <div ref={endRef} />
           </div>
@@ -158,18 +158,18 @@ export default function RoomPage() {
 
         <section className="glass p-4 flex flex-col" aria-label="Concept cards">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <h2 className="font-bold text-lg mr-auto">Concept &amp; Accessibility Cards ({cards.length})</h2>
-            <button className="btn bg-white/10 border border-white/30 text-sm" onClick={genTakeaways}>Generate Session Takeaways</button>
-            <button className="btn bg-cyan-400 text-slate-900 text-sm" onClick={exportMd}>Download Study Notes (.md)</button>
+            <h2 className="font-bold text-lg mr-auto">Concept Cards ({cards.length})</h2>
+            <button className="btn bg-white/10 border border-white/30 text-sm" onClick={genTakeaways}>Takeaways</button>
+            <button className="btn bg-cyan-400 text-slate-900 text-sm" onClick={exportMd}>Export notes</button>
           </div>
           {takeaways && (
             <div className="rounded-xl bg-emerald-400/10 border border-emerald-400/40 p-3 mb-3 text-sm">
-              <h3 className="font-bold text-emerald-300">Session Takeaways</h3>
+              <h3 className="font-bold text-emerald-300">Takeaways</h3>
               <ul className="list-disc ml-5">{takeaways.takeaways.map((t, i) => <li key={i}>{t}</li>)}</ul>
             </div>
           )}
           <div className="flex-1 overflow-y-auto max-h-[60vh] space-y-3 pr-1">
-            {cards.length === 0 && <p className="text-slate-400">Cards appear here as the AI hears key ideas.</p>}
+            {cards.length === 0 && <p className="text-slate-400">Cards appear as key ideas are spoken.</p>}
             {[...cards].reverse().map((c) => (
               <article key={c.id} className="rounded-xl bg-white/5 border border-white/10 p-3">
                 <div className="flex items-center gap-2 mb-1">
@@ -181,7 +181,7 @@ export default function RoomPage() {
                 {c.analogy && <p className="mt-2 text-sm text-violet-200 border-l-2 border-violet-400 pl-3">Analogy: {c.analogy}</p>}
                 {!c.analogy && c.category === 'CONCEPT' && (
                   <button className="btn mt-2 text-sm bg-violet-400/90 text-slate-900" disabled={busyId === c.id} onClick={() => simplify(c)}>
-                    {busyId === c.id ? 'Simplifying...' : 'Simplify / Analogy (Nova Lite)'}
+                    {busyId === c.id ? 'Simplifying...' : 'Simplify (Nova Lite)'}
                   </button>
                 )}
               </article>
