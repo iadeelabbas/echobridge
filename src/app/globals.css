@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { background: radial-gradient(1200px 600px at 10% -10%, #0b1d4a55, transparent), radial-gradient(900px 500px at 100% 0%, #3b1d7a40, transparent), #050914; color: #e8eefc; min-height: 100vh; }
+.glass { @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-lg; }
+.btn { @apply rounded-xl px-4 py-2 font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 disabled:opacity-50; }
+.wave span { display:inline-block; width:4px; margin:0 2px; border-radius:2px; background:linear-gradient(#22d3ee,#a78bfa); animation: wave 1.2s ease-in-out infinite; height:8px; }
+@keyframes wave { 0%,100% { height:6px } 50% { height:28px } }
+@media (prefers-reduced-motion: reduce) { .wave span { animation: none; } }
