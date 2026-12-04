@@ -1,5 +1,8 @@
 # EchoBridge
 
+**Live app:** https://main.d2qa2k02n5rnla.amplifyapp.com
+**Repo:** https://github.com/iadeelabbas/echobridge
+
 Real-time lecture and meeting accessibility co-pilot. **Category: Social Good** (AWS Amplify Hackathon).
 
 Deaf and hard-of-hearing students, non-native speakers, and neurodivergent learners get live resizable captions, plain-language concept cards with analogies, and a study-notes export. Every device in a room stays in sync through Amplify Data subscriptions. No signup is needed to try it.
