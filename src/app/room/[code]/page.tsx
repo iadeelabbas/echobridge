@@ -74,6 +74,7 @@ export default function RoomPage() {
   // Simulator and mic lifecycle
   useEffect(() => {
     if (!sim || !room || !isSpeaker) return;
+    transcript.current = ''; buffer.current = ''; setTranscript(room!.id, ''); setTakeaways(null);
     stopSim.current = startSimulator(onSentence, () => { setSim(false); pulse(); });
     return () => stopSim.current();
     // eslint-disable-next-line react-hooks/exhaustive-deps

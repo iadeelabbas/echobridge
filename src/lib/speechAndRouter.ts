@@ -71,6 +71,8 @@ const GLOSSARY: Entry[] = [
   { re: /\bs3\b|simple storage/i, term: 'Amazon S3', explain: 'Cloud storage for files (objects) of any size, kept in buckets.', analogy: 'Like an endless digital warehouse where every box has a label.' },
   { re: /\bec2\b/i, term: 'Amazon EC2', explain: 'Virtual computers you rent in the cloud by the hour.', analogy: 'Like renting a car instead of buying one.' },
   { re: /\biam\b/i, term: 'AWS IAM', explain: 'Controls who can access which AWS resources.', analogy: 'Like key cards that open only certain doors in a building.' },
+  { re: /devops/i, term: 'DevOps', explain: 'Development and Operations teams working together to build, ship and run software faster and more reliably.', analogy: 'Like a restaurant where chefs and waiters plan together, so food leaves the kitchen quickly and arrives right.' },
+  { re: /ci\/?cd|continuous (integration|delivery|deployment)/i, term: 'CI/CD', explain: 'Automatic testing and release of every code change.', analogy: 'Like an assembly line that checks and ships each item without waiting for people.' },
   { re: /serverless/i, term: 'Serverless', explain: 'You run code without managing servers and pay only while it runs.', analogy: 'Like a taxi instead of owning a car: you pay per trip, not for parking.' },
   { re: /lambda/i, term: 'AWS Lambda', explain: 'A cloud function that runs your code on demand and scales automatically.', analogy: 'Like a vending machine: it only does work when someone presses a button.' },
   { re: /dynamodb|nosql/i, term: 'DynamoDB', explain: 'A fast managed NoSQL database that stores items by key.', analogy: 'Like a huge coat check: hand over a ticket (key) and get your item back instantly.' },
